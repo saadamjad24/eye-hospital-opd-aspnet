@@ -1,0 +1,19 @@
+@base = http://localhost:5070
+GET {{base}}/
+###
+POST {{base}}/patients
+Content-Type: application/json
+
+{"name":"Demo Patient"}
+### Use the returned patient ID, and change slot to a future UTC time.
+POST {{base}}/appointments
+Content-Type: application/json
+
+{"patientId":1,"doctor":"Demo Doctor","slotUtc":"2027-01-01T09:00:00Z"}
+### Repeat to check conflict
+POST {{base}}/appointments
+Content-Type: application/json
+
+{"patientId":1,"doctor":"Demo Doctor","slotUtc":"2027-01-01T09:00:00Z"}
+###
+GET {{base}}/appointments
